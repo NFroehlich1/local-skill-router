@@ -12,7 +12,7 @@ SHA = {"qrels": "edbfae0b8109de460d54e27e6235b1b47316f34956744db0571ad1b4ddb860a
        "skills": "1960453e422e4ba01977197580934ca3c02b2ac302dfa9c0d074707d961b7c81"}
 
 
-def run(folder):
+def run(folder, check_fallback=False):
     def rows(name):
         path = folder / (name + ".jsonl")
         digest = hashlib.sha256()
@@ -25,6 +25,10 @@ def run(folder):
 
     catalog = [{k: s[k] for k in ("id", "name", "description")} for s in rows("skills")]
     index = SkillIndex(catalog)
+    if check_fallback:
+        from unittest.mock import Mock
+        provider = Mock()
+        fallback = SkillIndex(catalog, embedder=provider)
     gold = defaultdict(set)
     for r in rows("qrels"):
         if r["relevance"] > 0:
@@ -40,6 +44,9 @@ def run(folder):
         total = any_hit = complete = multi = multi_complete = size = selected = 0
         for q in rows("queries"):
             result = index.select(query=q["query"], **options)
+            if check_fallback and name == "4KiB":
+                assert fallback.select(query=q["query"], **options) == result
+                assert not provider.mock_calls
             found = {s["id"] for s in result["skills"]}
             expected = gold[q["id"]]
             assert result["used"] == len(result["context"].encode()) <= options["budget"]
@@ -77,7 +84,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--check-fallback", action="store_true",
+                        help="Assert that all 4 KiB requests keep lexical results without inference")
     args = parser.parse_args()
-    data = run(args.folder)
+    data = run(args.folder, args.check_fallback)
     if args.output:
         args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

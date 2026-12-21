@@ -1,0 +1,63 @@
+{
+  "model": "embeddinggemma:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "measurements": [
+    {
+      "size": 100,
+      "embedded_docs": 100,
+      "first_ms": 1124.5,
+      "file_bytes": 831488,
+      "bm25": {
+        "p50_ms": 0.008,
+        "p95_ms": 0.025,
+        "embedded": 0
+      },
+      "adaptive": {
+        "p50_ms": 20.046,
+        "p95_ms": 30.138,
+        "embedded": 67
+      },
+      "hybrid": {
+        "p50_ms": 20.94,
+        "p95_ms": 34.502,
+        "embedded": 72
+      },
+      "bm25_memory": {
+        "retained_bytes": 622042,
+        "peak_bytes": 788478
+      },
+      "semantic_memory": {
+        "retained_bytes": 3090106,
+        "peak_bytes": 5553434
+      }
+    },
+    {
+      "size": 1000,
+      "embedded_docs": 1000,
+      "first_ms": 9063.02,
+      "file_bytes": 8257536,
+      "bm25": {
+        "p50_ms": 0.007,
+        "p95_ms": 0.033,
+        "embedded": 0
+      },
+      "adaptive": {
+        "p50_ms": 36.505,
+        "p95_ms": 49.91,
+        "embedded": 65
+      },
+      "hybrid": {
+        "p50_ms": 36.815,
+        "p95_ms": 50.432,
+        "embedded": 72
+      },
+      "bm25_memory": {
+        "retained_bytes": 3981316,
+        "peak_bytes": 5736243
+      },
+      "semantic_memory": {
+        "retained_bytes": 28626268,
+        "peak_bytes": 53259748
+      }
+    }
+  ]
+}

@@ -1,0 +1,4628 @@
+{
+  "version": "0.4.0",
+  "python": "3.13.18",
+  "os": "Darwin",
+  "arch": "arm64",
+  "model": "embeddinggemma:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "repeats": 3,
+  "catalog": 16,
+  "options": {
+    "budget": 512,
+    "limit": 3
+  },
+  "min_similarity": 0.35,
+  "min_coverage": 0.5,
+  "cache": {
+    "samples_ms": {
+      "empty": [
+        253.339,
+        264.061,
+        228.089
+      ],
+      "populated": [
+        10.832,
+        13.5,
+        18.483
+      ]
+    },
+    "file_bytes": 143360
+  },
+  "modes": {
+    "bm25": {
+      "top1": 12,
+      "single": 48,
+      "all_top3": 25,
+      "positive": 60,
+      "multi_top3": 6,
+      "multi": 12,
+      "false_positives": 0,
+      "negative": 12,
+      "embedded": 0,
+      "p50_ms": 0.0528,
+      "p95_ms": 0.1022,
+      "python_peak_bytes": 66094,
+      "languages": {
+        "en": {
+          "top1": 6,
+          "single": 12,
+          "all_top3": 13,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 0
+        },
+        "de": {
+          "top1": 2,
+          "single": 12,
+          "all_top3": 4,
+          "positive": 15,
+          "multi_top3": 1,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 0
+        },
+        "es": {
+          "top1": 2,
+          "single": 12,
+          "all_top3": 4,
+          "positive": 15,
+          "multi_top3": 1,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 0
+        },
+        "fr": {
+          "top1": 2,
+          "single": 12,
+          "all_top3": 4,
+          "positive": 15,
+          "multi_top3": 1,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 0
+        }
+      }
+    },
+    "fallback": {
+      "top1": 36,
+      "single": 48,
+      "all_top3": 52,
+      "positive": 60,
+      "multi_top3": 9,
+      "multi": 12,
+      "false_positives": 0,
+      "negative": 12,
+      "embedded": 42,
+      "p50_ms": 13.8587,
+      "p95_ms": 25.0898,
+      "python_peak_bytes": 857292,
+      "languages": {
+        "en": {
+          "top1": 6,
+          "single": 12,
+          "all_top3": 13,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 3
+        },
+        "de": {
+          "top1": 10,
+          "single": 12,
+          "all_top3": 13,
+          "positive": 15,
+          "multi_top3": 2,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 13
+        },
+        "es": {
+          "top1": 10,
+          "single": 12,
+          "all_top3": 13,
+          "positive": 15,
+          "multi_top3": 2,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 13
+        },
+        "fr": {
+          "top1": 10,
+          "single": 12,
+          "all_top3": 13,
+          "positive": 15,
+          "multi_top3": 2,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 13
+        }
+      }
+    },
+    "adaptive": {
+      "top1": 42,
+      "single": 48,
+      "all_top3": 56,
+      "positive": 60,
+      "multi_top3": 12,
+      "multi": 12,
+      "false_positives": 0,
+      "negative": 12,
+      "embedded": 61,
+      "p50_ms": 16.8,
+      "p95_ms": 26.9053,
+      "python_peak_bytes": 857276,
+      "languages": {
+        "en": {
+          "top1": 9,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 10
+        },
+        "de": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 16
+        },
+        "es": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "fr": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 17
+        }
+      }
+    },
+    "semantic": {
+      "top1": 43,
+      "single": 48,
+      "all_top3": 55,
+      "positive": 60,
+      "multi_top3": 12,
+      "multi": 12,
+      "false_positives": 0,
+      "negative": 12,
+      "embedded": 72,
+      "p50_ms": 17.7658,
+      "p95_ms": 27.2525,
+      "python_peak_bytes": 857161,
+      "languages": {
+        "en": {
+          "top1": 10,
+          "single": 12,
+          "all_top3": 13,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "de": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "es": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "fr": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        }
+      }
+    },
+    "hybrid": {
+      "top1": 43,
+      "single": 48,
+      "all_top3": 56,
+      "positive": 60,
+      "multi_top3": 12,
+      "multi": 12,
+      "false_positives": 0,
+      "negative": 12,
+      "embedded": 72,
+      "p50_ms": 17.7159,
+      "p95_ms": 26.9192,
+      "python_peak_bytes": 857258,
+      "languages": {
+        "en": {
+          "top1": 10,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "de": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "es": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        },
+        "fr": {
+          "top1": 11,
+          "single": 12,
+          "all_top3": 14,
+          "positive": 15,
+          "multi_top3": 3,
+          "multi": 3,
+          "false_positives": 0,
+          "negative": 3,
+          "embedded": 18
+        }
+      }
+    }
+  },
+  "adaptive_vs_bm25": {
+    "gains": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      17,
+      18,
+      19,
+      25,
+      26,
+      27,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      45,
+      46,
+      47,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59
+    ],
+    "losses": []
+  },
+  "adaptive_vs_fallback": {
+    "gains": [
+      36,
+      57,
+      58,
+      59
+    ],
+    "losses": []
+  },
+  "cases": {
+    "bm25": [
+      {
+        "case": 0,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes",
+          "calendar"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 1,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 2,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 3,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 4,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "archive",
+          "mail"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 5,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 6,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 7,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 8,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 9,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 10,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 11,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 12,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 13,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 14,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 15,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 16,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 17,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 18,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 19,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 20,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "release",
+          "tests"
+        ],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 21,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 22,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 23,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 24,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 25,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 26,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 27,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 28,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 29,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 30,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 31,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 32,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 33,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 34,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 35,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 36,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 37,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 38,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 39,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 40,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes",
+          "audio",
+          "calendar"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 41,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 42,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "audio"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 43,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "audio"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 44,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 45,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 46,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 47,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 48,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "calendar-export"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 49,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "pdf",
+          "sheet",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 50,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "pdf",
+          "sheet",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 51,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "pdf",
+          "sheet",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 52,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 53,
+        "language": "de",
+        "targets": 2,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 54,
+        "language": "es",
+        "targets": 2,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 55,
+        "language": "fr",
+        "targets": 2,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 56,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 57,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 58,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 59,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 60,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 61,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 62,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 63,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 64,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 65,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 66,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 67,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 68,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 69,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 70,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      },
+      {
+        "case": 71,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "no_match"
+      }
+    ],
+    "fallback": [
+      {
+        "case": 0,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes",
+          "calendar"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 1,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 2,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 3,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 4,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "archive",
+          "mail"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 5,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 6,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 7,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 8,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 9,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 10,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 11,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 12,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 13,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 14,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 15,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "pdf",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 16,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 17,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 18,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 19,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 20,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "release",
+          "tests"
+        ],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 21,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 22,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 23,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 24,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 25,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 26,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 27,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 28,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 29,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 30,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 31,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 32,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 33,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 34,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 35,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 36,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": false,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 37,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 38,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 39,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 40,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes",
+          "audio",
+          "calendar"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 41,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 42,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "audio"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 43,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "audio"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 44,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 45,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 46,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 47,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 48,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "calendar-export"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 49,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "pdf",
+          "sheet",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 50,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "pdf",
+          "sheet",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 51,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "pdf",
+          "sheet",
+          "invoice"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 52,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 53,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 54,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 55,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 56,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 57,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 58,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 59,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": false,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 60,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 61,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 62,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 63,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 64,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 65,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 66,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 67,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 68,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 69,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 70,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 71,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      }
+    ],
+    "adaptive": [
+      {
+        "case": 0,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes",
+          "calendar"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 1,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 2,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 3,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 4,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "mail",
+          "archive"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 5,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 6,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 7,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 8,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 9,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 10,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 11,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 12,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 13,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 14,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 15,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 16,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 17,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 18,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 19,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 20,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "release",
+          "tests"
+        ],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "bm25"
+      },
+      {
+        "case": 21,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 22,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 23,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 24,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 25,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 26,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 27,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 28,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 29,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 30,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 31,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 32,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "bm25"
+      },
+      {
+        "case": 33,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 34,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 35,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 36,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "photo",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 37,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 38,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 39,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 40,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes",
+          "audio",
+          "calendar"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 41,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 42,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 43,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 44,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 45,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 46,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 47,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 48,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "calendar-export"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 49,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 50,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 51,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 52,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 53,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 54,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 55,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 56,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 0,
+        "mode": "bm25"
+      },
+      {
+        "case": 57,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 58,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 59,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 60,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 61,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 62,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 63,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 64,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 65,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 66,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 67,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 68,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 69,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 70,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 71,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      }
+    ],
+    "semantic": [
+      {
+        "case": 0,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 1,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 2,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 3,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 4,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 5,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 6,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 7,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 8,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 9,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 10,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 11,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 12,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 13,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "invoice"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 14,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 15,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "invoice"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 16,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 17,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 18,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 19,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 20,
+        "language": "en",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 21,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 22,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 23,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 24,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 25,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 26,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 27,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 28,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 29,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 30,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 31,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 32,
+        "language": "en",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 33,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 34,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 35,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 36,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 37,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 38,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 39,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 40,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 41,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 42,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 43,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 44,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 45,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 46,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 47,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 48,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 49,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 50,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 51,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 52,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 53,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 54,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 55,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 56,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "backup",
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 57,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 58,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "backup",
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 59,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "semantic"
+      },
+      {
+        "case": 60,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 61,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 62,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 63,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 64,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 65,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 66,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 67,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 68,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 69,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 70,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 71,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      }
+    ],
+    "hybrid": [
+      {
+        "case": 0,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "calendar",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 1,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 2,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 3,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 4,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "mail",
+          "archive"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 5,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 6,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 7,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "mail"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 8,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 9,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 10,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 11,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "slides"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 12,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 13,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 14,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 15,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "invoice",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 16,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 17,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 18,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 19,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "sheet"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 20,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "release",
+          "tests"
+        ],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 21,
+        "language": "de",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 22,
+        "language": "es",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 23,
+        "language": "fr",
+        "targets": 1,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 24,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 25,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 26,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 27,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 28,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 29,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 30,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 31,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 32,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 33,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 34,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 35,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 36,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "backup",
+          "photo"
+        ],
+        "first": false,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 37,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 38,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 39,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "photo"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 40,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 41,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 42,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 43,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "audio",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 44,
+        "language": "en",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 45,
+        "language": "de",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 46,
+        "language": "es",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 47,
+        "language": "fr",
+        "targets": 1,
+        "ids": [
+          "weather"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 48,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "calendar-export"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 49,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 50,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 51,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "invoice",
+          "sheet",
+          "pdf"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 52,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar",
+          "minutes"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 53,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 54,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 55,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "slides",
+          "calendar"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 56,
+        "language": "en",
+        "targets": 2,
+        "ids": [
+          "backup",
+          "tests"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 57,
+        "language": "de",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 58,
+        "language": "es",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 59,
+        "language": "fr",
+        "targets": 2,
+        "ids": [
+          "tests",
+          "backup"
+        ],
+        "first": true,
+        "complete": true,
+        "embedded": 1,
+        "mode": "hybrid"
+      },
+      {
+        "case": 60,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 61,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 62,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 63,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 64,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 65,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 66,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 67,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 68,
+        "language": "en",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 69,
+        "language": "de",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 70,
+        "language": "es",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      },
+      {
+        "case": 71,
+        "language": "fr",
+        "targets": 0,
+        "ids": [],
+        "first": false,
+        "complete": false,
+        "embedded": 1,
+        "mode": "no_match"
+      }
+    ]
+  }
+}

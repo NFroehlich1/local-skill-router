@@ -1,0 +1,41 @@
+{
+  "catalog": [
+    ["calendar", "Meeting scheduler", "Find a free time and invite attendees to a calendar event."],
+    ["mail", "Email drafts", "Compose a message for a recipient and save it as a draft."],
+    ["slides", "Presentation maker", "Create slides with charts and speaker notes for a talk."],
+    ["invoice", "Invoice reader", "Extract totals and payment dates from PDF invoices."],
+    ["sheet", "Spreadsheet editor", "Calculate sums with formulas and export rows to CSV."],
+    ["translation", "Document translator", "Translate a document to another language while preserving formatting."],
+    ["backup", "Database backup", "Make a snapshot of a database and restore it after failure."],
+    ["tests", "Python test runner", "Run unit tests and report failing assertions."],
+    ["minutes", "Meeting minutes", "Summarize decisions and action items from a meeting transcript."],
+    ["photo", "Image resizer", "Scale photos to a smaller width while keeping the aspect ratio."],
+    ["audio", "Audio transcription", "Convert a voice recording to written text with timestamps."],
+    ["weather", "Weather forecast", "Look up local temperatures and the chance of rain tomorrow."],
+    ["pdf", "PDF merger", "Combine several documents into a single PDF file."],
+    ["calendar-export", "Calendar export", "Export calendar events to an iCalendar file."],
+    ["release", "Release report", "Write a report on changes from Git commits since the last tag."],
+    ["archive", "Email archiver", "Archive old email messages by date and sender."]
+  ],
+  "languages": ["en", "de", "es", "fr"],
+  "queries": [
+    [["calendar"], "Schedule a meeting", "Einen Termin vereinbaren", "Programar una reunión", "Planifier une réunion"],
+    [["mail"], "Prepare an email reply", "Eine Antwort per E-Mail entwerfen", "Redactar una respuesta por correo", "Rédiger une réponse par courriel"],
+    [["slides"], "Build a deck for my talk", "Folien für meinen Vortrag erstellen", "Crear diapositivas para mi charla", "Préparer des diapositives pour mon exposé"],
+    [["invoice"], "How much do I owe on this PDF bill?", "Welcher Betrag ist in dieser PDF-Rechnung fällig?", "¿Cuánto debo pagar por esta factura en PDF?", "Quel est le montant de cette facture PDF ?"],
+    [["sheet"], "Calculate spreadsheet sums", "Summen in der Tabelle berechnen", "Calcular sumas en la hoja de cálculo", "Calculer les sommes du tableur"],
+    [["translation"], "Put this report into Italian", "Diesen Bericht ins Italienische übersetzen", "Traducir este informe al italiano", "Traduire ce rapport en italien"],
+    [["backup"], "Recover my lost database", "Meine Datenbank wiederherstellen", "Recuperar mi base de datos", "Restaurer ma base de données"],
+    [["tests"], "Run the Python tests", "Die Python-Tests ausführen", "Ejecutar las pruebas de Python", "Exécuter les tests Python"],
+    [["minutes"], "List the decisions from our call", "Die Beschlüsse unserer Besprechung zusammenfassen", "Resumir las decisiones de la reunión", "Résumer les décisions de la réunion"],
+    [["photo"], "Make this picture narrower", "Dieses Foto verkleinern", "Reducir el ancho de la foto", "Réduire la largeur de la photo"],
+    [["audio"], "Turn meeting audio into a transcript", "Ein Meeting als Audio in Text umwandeln", "Transcribir el audio de una reunión", "Transcrire un enregistrement audio de réunion"],
+    [["weather"], "Will I need an umbrella tomorrow?", "Brauche ich morgen einen Regenschirm?", "¿Necesitaré un paraguas mañana?", "Aurai-je besoin d'un parapluie demain ?"],
+    [["invoice", "sheet"], "Read PDF invoices and export totals to CSV", "PDF-Rechnungen auslesen und Beträge als CSV exportieren", "Leer facturas PDF y exportar importes a CSV", "Lire les factures PDF et exporter les montants en CSV"],
+    [["calendar", "slides"], "Schedule a meeting and create slides", "Termin planen und Folien erstellen", "Programar una reunión y crear diapositivas", "Planifier une réunion et préparer des diapositives"],
+    [["tests", "backup"], "Back up the database and run Python tests", "Datenbank sichern und Python-Tests ausführen", "Respaldar la base de datos y ejecutar pruebas Python", "Sauvegarder la base de données et exécuter les tests Python"],
+    [[], "Bake sourdough bread", "Sauerteigbrot backen", "Hornear pan de masa madre", "Cuire du pain au levain"],
+    [[], "Identify a butterfly", "Einen Schmetterling bestimmen", "Identificar una mariposa", "Identifier un papillon"],
+    [[], "Repair a bicycle tire", "Einen Fahrradreifen flicken", "Reparar una rueda de bicicleta", "Réparer un pneu de vélo"]
+  ]
+}

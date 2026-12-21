@@ -1,4 +1,8 @@
-# Reproducing the lexical retrieval benchmark
+# Retrieval benchmarks
+
+[Adaptive retrieval, latency, memory and cache reuse](retrieval.md) uses an optional local model and includes the per-query results. The lexical benchmark below runs offline.
+
+## Reproducing the lexical retrieval benchmark
 
 The [SkillRet](https://github.com/skillretbenchmark/SKILLRET) evaluation split contains 6,006 public skill descriptions, 4,392 synthetic requests and 7,187 positive labels. Each request has one to three reference skills. We use the [dataset](https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET) at revision `2952a620e1ed7cd7037934d96ac918f44da03e1e` (v1.1-review). Data files are excluded from this repository.
 
@@ -27,3 +31,9 @@ We matched the two selections by query ID. Both covered all labels on 2,732 quer
 ### Limitations
 
 Labels may omit interchangeable skills. There are no negative requests with zero relevant skills. No follow-up search, execution, embeddings, monetary cost or real-user success rate is measured. These are local results for this implementation. See [recorded counts](results.json).
+
+### Semantic fallback check
+
+Run `python -m benchmarks.skillret data --check-fallback` to repeat the 4 KiB comparison with an embedder that records calls. All 4,392 results were identical to the lexical run, including the selected IDs, context, counters and mode. Every query had a lexical candidate. There were zero embedding calls. This checks the fallback trigger and gives no evidence about the quality of vector ranking.
+
+To exercise the semantic path with an installed local Ollama model, run `python -m examples.semantic`. The script uses the five German records in `examples/catalog.jsonl`, a 190-byte budget, a one-result limit and a minimum cosine similarity of 0.35. Each query runs through all four strategies. With local `embeddinggemma`, fallback found the calendar, slides and spreadsheet skills for the English requests. Neither BM25 nor fallback found the invoice or email skill. Both matched the literal PDF and Excel controls and returned no match for the unrelated volcano query. These eight hand-written checks are a smoke test. Results can vary by model revision and threshold.

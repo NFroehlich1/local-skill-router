@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Local Skill Router",
-    "version": "0.2.0",
+    "version": "0.4.0",
     "description": "Read-only, one authorized skill catalog per process. No skill execution."
   },
   "servers": [
@@ -114,6 +114,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Embedding provider unavailable or returned invalid vectors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -213,6 +223,16 @@
           },
           "500": {
             "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Embedding provider unavailable or returned invalid vectors",
             "content": {
               "application/json": {
                 "schema": {
@@ -349,7 +369,18 @@
             },
             "minItems": 1,
             "maxItems": 8192,
-            "description": "Finite nonzero vector in the catalog embedding space."
+            "description": "Finite nonzero vector in the catalog embedding space. Omit when the server has an embedder."
+          },
+          "ranking": {
+            "type": "string",
+            "enum": [
+              "bm25",
+              "fallback",
+              "adaptive",
+              "semantic",
+              "hybrid"
+            ],
+            "description": "Defaults to fallback on servers with an embedder, hybrid with an explicit query vector, otherwise bm25. Fallback uses cosine only if no eligible lexical match exists. Adaptive also uses cosine when the top lexical result covers too few distinct query terms."
           }
         },
         "required": [
@@ -368,6 +399,7 @@
               "empty",
               "bm25",
               "hybrid",
+              "semantic",
               "no_match",
               "budget_too_small"
             ]

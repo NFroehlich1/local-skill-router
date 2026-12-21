@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "local-skill-router"
-version = "0.2.0"
+version = "0.4.0"
 description = "Local budget-aware skill discovery via Python, JSON stdin and HTTP"
 readme = "README.md"
 requires-python = ">=3.9"

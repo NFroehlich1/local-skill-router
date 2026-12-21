@@ -31,7 +31,12 @@ def run(folder):
             gold[r["query_id"]].add(r["skill_id"])
     runs = {"top10": {"budget": 16777216, "limit": 10}, "4KiB": {"budget": 4096}}
     summary = {}
+    full = index.select(query="full catalog", budget=16777216)
+    assert full["mode"] == "catalog"
+    complete_ids = {}
     for name, options in runs.items():
+        complete_ids[name] = set()
+        over = 0
         total = any_hit = complete = multi = multi_complete = size = selected = 0
         for q in rows("queries"):
             result = index.select(query=q["query"], **options)
@@ -42,6 +47,9 @@ def run(folder):
             assert [json.loads(line) for line in result["context"].split("\n") if line] == result["skills"]
             assert result["mode"] in ("bm25", "no_match", "budget_too_small")
             total += 1
+            over += result["used"] > 4096
+            if expected <= found:
+                complete_ids[name].add(q["id"])
             size += result["used"]
             selected += len(found)
             any_hit += bool(found & expected)
@@ -49,10 +57,19 @@ def run(folder):
             if len(expected) > 1:
                 multi += 1
                 multi_complete += expected <= found
-        summary[name] = dict(queries=total, skills=len(catalog), any_hit=any_hit,
+        summary[name] = dict(queries=total, skills=len(catalog), any_hit=any_hit, over_4096=over,
                              all_hits=complete, multi_queries=multi, multi_all_hits=multi_complete,
                              mean_bytes=round(size / total, 2), mean_selected=round(selected / total, 2))
         print(name, summary[name], flush=True)
+    fixed, capped = complete_ids["top10"], complete_ids["4KiB"]
+    summary["comparison"] = {
+        "catalog_bytes": full["used"],
+        "complete_only_top10": len(fixed - capped),
+        "complete_only_4KiB": len(capped - fixed),
+        "complete_both": len(fixed & capped),
+        "complete_neither": total - len(fixed | capped),
+    }
+    print("comparison", summary["comparison"])
     return summary
 
 

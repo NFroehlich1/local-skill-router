@@ -5,6 +5,22 @@
 
 Give an agent the skill descriptions that fit its prompt. **Local Skill Router** ranks authorized metadata, measures the text the agent will receive and returns whole entries within a byte or token budget. It runs on Python 3.9+ without required packages or a model.
 
+[Architecture](#architecture) · [Python example](#try-the-example) · [Request flow](#request-flow) · [Benchmarks](#how-often-does-a-fixed-count-overflow) · [Integration](#integrate-with-your-agent)
+
+## Architecture
+
+The host decides which skills a user may access. The router decides which descriptions fit in the prompt. The host then gives the model the selected metadata and checks access again before loading any instructions.
+
+![The host supplies an authorized catalog and a query. Python, CLI and local HTTP share SkillIndex.route. It returns prompt text and metadata. Embeddings, a document cache and custom counting are optional.](https://raw.githubusercontent.com/NFroehlich1/local-skill-router/main/docs/architecture.png)
+
+| Stage | What happens |
+| --- | --- |
+| **Build the index** | Create one [`SkillIndex`](https://github.com/NFroehlich1/local-skill-router/blob/main/skill_router/core.py) per authorization scope. It renders each entry and builds a BM25 keyword index from names and descriptions. Replace the snapshot when the catalog or permissions change. |
+| **Route a request** | Python, the [CLI](https://github.com/NFroehlich1/local-skill-router/blob/main/skill_router/__main__.py) and [local HTTP](https://github.com/NFroehlich1/local-skill-router/blob/main/skill_router/http.py) call the same `route()` method. In Python, `aselect()` and `asearch()` run it in a worker thread. |
+| **Use the result** | Put `context` in the prompt. Use `skills` to look up IDs and `used`, `unit` and `mode` to inspect the decision. Only the host can load or execute a skill. |
+
+The default path works entirely in memory. For semantic search, supply an embedding provider or precomputed catalog and query vectors. With a provider, the index keeps document vectors in memory after the first semantic lookup. The optional [SQLite cache](#reuse-document-vectors-after-a-restart) also preserves them across restarts. Each semantic lookup still embeds the query.
+
 ## Why a size budget?
 
 Suppose the request is *“Export PDF invoice totals.”* The first two keyword matches are an invoice reader and an audit tool. Together they take 233 bytes, exceeding the 180 bytes available. The router skips the longer audit entry and fits the reader and CSV writer in **170 bytes**.
@@ -49,6 +65,16 @@ print(json.dumps({"ids": [s["id"] for s in result["skills"]], "bytes": result["u
 
 Put `result["context"]` in the prompt. The default renderer writes one compact JSON object per line. The budget covers this text, including the newline between entries. Reserve room separately for tools, conversation history and model output. To count model tokens, [supply a tokenizer](https://github.com/NFroehlich1/local-skill-router/blob/main/docs/api.md#counting-and-ranking).
 
+## Request flow
+
+Use `select()` to prepare the initial prompt. Use `search()` when a new subtask calls for a ranked list, even if the whole catalog fits.
+
+![Select preserves catalog order when both size and count fit. Otherwise it follows search through required entries, ranking and whole-entry packing. Adaptive ranking checks BM25 term coverage before requesting vectors.](https://raw.githubusercontent.com/NFroehlich1/local-skill-router/main/docs/routing.png)
+
+**Follow the invoice example through panel (a).** With 500 bytes and no entry limit, `select()` returns all three descriptions in catalog order. With 180 bytes, the router ranks the matches and takes the 91-byte reader. Adding the audit would take 233 bytes. The router skips it and adds the CSV writer instead, using 170 bytes including the newline.
+
+**Panel (b) expands the ranking step for `ranking="adaptive"`.** If the best keyword match covers at least half the distinct query terms after filtering, the router keeps the BM25 list. Otherwise it checks cosine similarity. When both lists have hits, reciprocal rank fusion combines their positions. When only one has hits, that list supplies the candidates. The same size check applies to every strategy.
+
 ## How often does a fixed count overflow?
 
 On [SkillRet](https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET), the top ten matches averaged 3,779 bytes across 4,392 synthetic queries and 6,006 skills. **1,126 selections (25.6%) exceeded 4 KiB.** Using the same BM25 ranking with a 4 KiB cap kept every selection within budget.
@@ -75,9 +101,9 @@ In this small test, adaptive search covered **four more requests than fallback**
 
 ## Integrate with your agent
 
-Build one index per authorization scope. `select` keeps the original order if the eligible catalog fits. `search` always ranks. Use it again for a new subtask, passing `exclude_ids` for work already covered. Pin known skills with `required_ids`. The host checks permissions again and loads the chosen instructions. The router never executes skills.
+Pass `exclude_ids` to omit skills the agent has already seen. Use `required_ids` for skills that must be present. On the ranked path, these entries take priority. If they alone exceed the budget or entry limit, the router returns `required_overflow` so the host can adjust the request.
 
-[Architecture diagram](https://github.com/NFroehlich1/local-skill-router/blob/main/docs/architecture.png) · [API reference](https://github.com/NFroehlich1/local-skill-router/blob/main/docs/api.md) · [OpenAPI specification](https://github.com/NFroehlich1/local-skill-router/blob/main/openapi.json) · [Host examples](https://github.com/NFroehlich1/local-skill-router/tree/main/examples)
+[API reference](https://github.com/NFroehlich1/local-skill-router/blob/main/docs/api.md) · [OpenAPI specification](https://github.com/NFroehlich1/local-skill-router/blob/main/openapi.json) · [Host examples](https://github.com/NFroehlich1/local-skill-router/tree/main/examples)
 
 ### Local CLI and HTTP
 
@@ -97,7 +123,7 @@ For a long-running integration, use the [authenticated loopback server](https://
 
 ### Reuse document vectors after a restart
 
-`CachedEmbedder` stores document vectors in a private SQLite file. On the first semantic request it computes only the missing entries. Each semantic lookup still embeds the query. Async methods run blocking work in a thread pool.
+`CachedEmbedder` stores document vectors in a private SQLite file. When a new index first needs vectors, the wrapper asks the provider to compute only the missing documents.
 
 ```python
 from skill_router import SkillIndex

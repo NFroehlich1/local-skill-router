@@ -3,9 +3,32 @@
 [![Tests](https://github.com/NFroehlich1/local-skill-router/actions/workflows/tests.yml/badge.svg)](https://github.com/NFroehlich1/local-skill-router/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/NFroehlich1/local-skill-router/blob/main/LICENSE)
 
-Give an agent a catalog of skills and a budget for the prompt. **Local Skill Router keeps the entire catalog when it fits.** When it overflows, the router ranks skill names and descriptions locally and returns complete entries that fit the budget.
+Local Skill Router selects the skill descriptions an agent can fit in its prompt. Give it a catalog, a query and a budget. If the whole catalog fits, it keeps the original order. Otherwise it ranks candidates locally and returns complete entries within the budget.
 
-The core runs on Python 3.9+ with no runtime dependencies. You can use it from Python, pipe JSON into the CLI, or call a local HTTP server. Your application owns permissions, loads instructions and executes skills.
+Use the Python API, JSON CLI or local HTTP server. The core runs on Python 3.9+ with no runtime dependencies.
+
+## Why budget by size?
+
+An agent asked to *read an invoice and export the totals to a spreadsheet* needs two capabilities. A list of ten PDF tools could use up the available space before the agent sees a spreadsheet tool. Even the size of a ten-item list depends on how much each author wrote.
+
+We measured that variation on [SkillRet](https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET). The 6,006 skills took **1,864,838 bytes** to render as IDs, names and descriptions. Across 4,392 synthetic queries, the top ten results averaged 3,779 bytes, yet **25.6% of those lists exceeded 4 KiB**.
+
+We ran the same BM25 ranking under two selection rules. Complete coverage means every skill labeled for a query appeared in the first selection.
+
+| Selection rule | Over 4 KiB | Complete coverage | Complete on multi-skill queries |
+| --- | ---: | ---: | ---: |
+| First 10 matches | 1,126 / 4,392 | 2,744 / 4,392 | 1,073 / 2,249 |
+| Fit whole entries in 4 KiB | 0 / 4,392 | 2,809 / 4,392 | 1,124 / 2,249 |
+
+The byte budget returned 11.5 entries on average. It covered all labels on 77 queries where the top ten missed some, and lost complete coverage on 12 others. **The practical guarantee is the size bound.** The extra coverage depends on the catalog and query. [Reproduce the benchmark and inspect the trade-offs](https://github.com/NFroehlich1/local-skill-router/blob/main/benchmarks/README.md).
+
+## Architecture
+
+![The host supplies authorized metadata. SkillIndex keeps a fitting catalog or ranks complete entries within budget. The host receives context and can search again for a new subtask.](https://raw.githubusercontent.com/NFroehlich1/local-skill-router/main/docs/architecture.png)
+
+Build one index per authorization scope. The router selects metadata locally. Your application sends the rendered context to the model, checks permissions again and loads the chosen skill.
+
+**Why keep a second search available?** At 4 KiB, 3,797 queries returned at least one labeled skill, but only 2,809 returned all of them. In 988 cases a useful first hit still left a gap. When the task moves from reading the invoice to exporting rows, the host can call `search` with the new subtask and exclude skills already handled.
 
 ## Try it
 
@@ -99,9 +122,7 @@ The router never runs a skill. Recheck authorization before loading an instructi
 
 ## What the benchmark measures
 
-On the [SkillRet](https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET) test split, the lexical router searched 6,006 public skills for 4,392 synthetic queries. At 4,096 bytes, **3,797** queries returned at least one labeled skill and **2,809** returned all labeled skills. For queries requiring multiple skills, **1,124 of 2,249** had complete coverage.
-
-These figures measure initial retrieval. They do not establish end-to-end task success, latency improvements or model cost savings. See the [reproduction instructions and baseline](https://github.com/NFroehlich1/local-skill-router/blob/main/benchmarks/README.md).
+The benchmark measures first-pass retrieval against synthetic queries and reference labels. An interchangeable skill may be missing from the labels. Every query has at least one reference skill. The experiment did not evaluate follow-up searches, vector ranking, end-to-end task success, latency or cost. The 4 KiB example uses UTF-8 bytes. Use your model's tokenizer for a token budget.
 
 ## Documentation
 

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-skill-router"
+version = "0.2.0"
+description = "Local budget-aware skill discovery via Python, JSON stdin and HTTP"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "NFroehlich1"}]
+keywords = ["agents", "skills", "retrieval", "bm25", "context"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Text Processing :: Indexing",
+]
+
+[project.urls]
+Repository = "https://github.com/NFroehlich1/local-skill-router"
+Issues = "https://github.com/NFroehlich1/local-skill-router/issues"
+Documentation = "https://github.com/NFroehlich1/local-skill-router/blob/main/docs/api.md"
+Changelog = "https://github.com/NFroehlich1/local-skill-router/blob/main/CHANGELOG.md"
+
+[project.scripts]
+skill-router = "skill_router.__main__:main"
+
+[tool.setuptools]
+packages = ["skill_router"]
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.8"]
+markdown = ["PyYAML>=6"]

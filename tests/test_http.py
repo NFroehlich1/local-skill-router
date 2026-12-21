@@ -72,3 +72,31 @@ class HTTPTests(unittest.TestCase):
         out = json.loads(proc.stdout)
         self.assertEqual([s["id"] for s in out["first"]["skills"]], ["files:pdf", "files:sheet"])
         self.assertEqual([s["id"] for s in out["next"]["skills"]], ["office:slides"])
+
+    def test_vector_ranking_over_http(self):
+        from unittest.mock import Mock
+        provider = Mock()
+        provider.embed_documents.return_value = [[1, 0], [0, 1]]
+        provider.embed_query.return_value = [0, 1]
+        index = SkillIndex(list(read_catalog(ROOT / "examples" / "catalog.jsonl"))[:2], embedder=provider)
+        with make_server(index, self.token, port=0) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            self.server = server
+            try:
+                request = {"query": "spreadsheet", "budget": 200, "ranking": "semantic"}
+                self.assertEqual(self.post("/v1/search", request, auth=False)[0], 401)
+                provider.embed_documents.assert_not_called()
+                status, result = self.post("/v1/search", request)
+                self.assertEqual((status, result["mode"], result["skills"][0]["id"]),
+                                 (200, "semantic", "files:sheet"))
+                weak = dict(request, query="PDF invoice totals", ranking="adaptive")
+                status, result = self.post("/v1/search", weak)
+                self.assertEqual((status, result["mode"]), (200, "hybrid"))
+                provider.embed_query.side_effect = TimeoutError("private")
+                status, error = self.post("/v1/select", request)
+                self.assertEqual((status, error["error"]["code"]), (503, "embedding_error"))
+                self.assertNotIn("private", str(error))
+            finally:
+                server.shutdown()
+                thread.join(timeout=3)

@@ -18,7 +18,7 @@ def make_server(index, token, port=8765):
     bearer = ("Bearer " + token).encode("ascii")
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "SkillRouter/0.2"
+        server_version = "SkillRouter/0.4"
         sys_version = ""
         timeout = 10
 

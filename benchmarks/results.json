@@ -1,0 +1,22 @@
+{
+  "top10": {
+    "queries": 4392,
+    "skills": 6006,
+    "any_hit": 3777,
+    "all_hits": 2744,
+    "multi_queries": 2249,
+    "multi_all_hits": 1073,
+    "mean_bytes": 3778.5,
+    "mean_selected": 10.0
+  },
+  "4KiB": {
+    "queries": 4392,
+    "skills": 6006,
+    "any_hit": 3797,
+    "all_hits": 2809,
+    "multi_queries": 2249,
+    "multi_all_hits": 1124,
+    "mean_bytes": 4060.42,
+    "mean_selected": 11.5
+  }
+}

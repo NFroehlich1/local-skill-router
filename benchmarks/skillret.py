@@ -1,0 +1,66 @@
+"""Run the real API against the pinned SkillRet test data. No network."""
+import argparse
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from skill_router import SkillIndex, read_catalog
+
+SHA = {"qrels": "edbfae0b8109de460d54e27e6235b1b47316f34956744db0571ad1b4ddb860af",
+       "queries": "4d07a35f40e597f8468c6dab480c95a1f9b40ecbde80274081ba2e7c643d0f6d",
+       "skills": "1960453e422e4ba01977197580934ca3c02b2ac302dfa9c0d074707d961b7c81"}
+
+
+def run(folder):
+    def rows(name):
+        path = folder / (name + ".jsonl")
+        digest = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != SHA[name]:
+            raise ValueError("Unexpected dataset revision: " + name)
+        return read_catalog(path)
+
+    catalog = [{k: s[k] for k in ("id", "name", "description")} for s in rows("skills")]
+    index = SkillIndex(catalog)
+    gold = defaultdict(set)
+    for r in rows("qrels"):
+        if r["relevance"] > 0:
+            gold[r["query_id"]].add(r["skill_id"])
+    runs = {"top10": {"budget": 16777216, "limit": 10}, "4KiB": {"budget": 4096}}
+    summary = {}
+    for name, options in runs.items():
+        total = any_hit = complete = multi = multi_complete = size = selected = 0
+        for q in rows("queries"):
+            result = index.select(query=q["query"], **options)
+            found = {s["id"] for s in result["skills"]}
+            expected = gold[q["id"]]
+            assert result["used"] == len(result["context"].encode()) <= options["budget"]
+            assert len(found) == len(result["skills"]) <= options.get("limit", len(catalog))
+            assert [json.loads(line) for line in result["context"].split("\n") if line] == result["skills"]
+            assert result["mode"] in ("bm25", "no_match", "budget_too_small")
+            total += 1
+            size += result["used"]
+            selected += len(found)
+            any_hit += bool(found & expected)
+            complete += expected <= found
+            if len(expected) > 1:
+                multi += 1
+                multi_complete += expected <= found
+        summary[name] = dict(queries=total, skills=len(catalog), any_hit=any_hit,
+                             all_hits=complete, multi_queries=multi, multi_all_hits=multi_complete,
+                             mean_bytes=round(size / total, 2), mean_selected=round(selected / total, 2))
+        print(name, summary[name], flush=True)
+    return summary
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    data = run(args.folder)
+    if args.output:
+        args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

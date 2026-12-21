@@ -1,0 +1,5 @@
+{"id":"files:pdf","name":"PDF lesen","description":"Text und Tabellen aus PDF-Dateien auslesen und Rechnungen prüfen."}
+{"id":"files:sheet","name":"Excel bearbeiten","description":"Daten in Excel oder CSV übertragen, Formeln erstellen und Summen berechnen."}
+{"id":"office:slides","name":"Präsentation","description":"Folien und Diagramme aus einer Tabelle erstellen."}
+{"id":"calendar:find","name":"Kalender","description":"Freie Termine und Zeiten für eine Besprechung suchen."}
+{"id":"mail:draft","name":"E-Mail entwerfen","description":"Entwurf für eine Nachricht an einen Kontakt verfassen."}
